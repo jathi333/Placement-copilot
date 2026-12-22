@@ -1,5 +1,20 @@
 # Placement Copilot
 
+[Open the resume checker](https://jathi333.github.io/Placement-copilot/) · [Download the local Chrome extension](https://jathi333.github.io/Placement-copilot/Placement-Copilot.zip)
+
+Compare a PDF, DOCX or plain-text resume with a job description. Try the example, review matching and missing terms, then download a report. No login, API key or server setup is needed.
+
+**Privacy and limits.** The public edition processes text on your device and does not upload it. Skill coverage counts matches from a fixed vocabulary. It does not predict hiring outcomes. AI tips appear only when a supported browser model is already available.
+
+**Chrome setup.** Unzip the download, go to `chrome://extensions`, enable Developer mode, choose Load unpacked and select the folder containing `manifest.json`. Open the extension on a job page and choose Read active job tab, or paste the description.
+
+**Build the public edition.** Run `npm ci --prefix extension`, then `bash scripts/public.sh` and `node scripts/test-public.mjs`. GitHub Pages serves `main/docs`. Third-party notices are included in the download.
+
+## Self-hosted Gemini edition
+
+The features and setup below apply to the separate full extension and backend.
+
+
 **Placement Copilot** is an AI-powered Chrome Side Panel extension built for final-year **B.Tech CSE (AI & ML)** students preparing for campus placements. Compare your uploaded PDF/DOCX resumes directly against job descriptions and receive honest, weighted scores, missing skill breakdowns, section-by-section side-by-side rewrites, project recommendations, optimized bullet points, academic eligibility checks, and Overleaf-ready LaTeX code.
 
 ---
