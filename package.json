@@ -1,0 +1,24 @@
+{
+  "name": "placement-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Placement Copilot — AI-powered Chrome side panel extension for campus placement resume analysis against job descriptions.",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install --prefix extension && npm install --prefix server",
+    "build": "npm run build:icons && npm run build:ext && npm run build:server",
+    "build:icons": "python3 scripts/generate-icons.py",
+    "build:ext": "npm run build --prefix extension",
+    "build:server": "npm run build --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:ext": "npm run dev --prefix extension",
+    "start:server": "npm run start --prefix server",
+    "validate:manifest": "node scripts/validate-manifest.mjs",
+    "test:extraction": "node scripts/test-extraction.mjs",
+    "zip": "node scripts/package-zips.mjs",
+    "verify": "npm run build && npm run validate:manifest && npm run test:extraction"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

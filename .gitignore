@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+extension/node_modules/
+server/node_modules/
+
+# Build outputs
+extension/dist/
+server/dist/
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+extension/.env
+extension/.env.*
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Generated archives
+*.zip
+
+*.bak
