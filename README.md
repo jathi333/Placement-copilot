@@ -4,11 +4,19 @@
 
 Compare a PDF, DOCX or plain-text resume with a job description. Try the example, review matching and missing terms, then download a report. No login, API key or server setup is needed.
 
-**Privacy and limits.** The public edition processes text on your device and does not upload it. Skill coverage counts matches from a fixed vocabulary. It does not predict hiring outcomes. AI tips appear only when a supported browser model is already available.
+**Privacy and limits.** Local keyword checks process text on your device. A hosted Gemini report requires separate consent and sends the reviewed fields to the server and Google. Remove personal and confidential information first. Skill coverage counts matches from a fixed vocabulary. It does not predict hiring outcomes. AI tips appear only when a supported browser model is already available.
 
 **Chrome setup.** Unzip the download, go to `chrome://extensions`, enable Developer mode, choose Load unpacked and select the folder containing `manifest.json`. Open the extension on a job page and choose Read active job tab, or paste the description.
 
 **Build the public edition.** Run `npm ci --prefix extension`, then `bash scripts/public.sh` and `node scripts/test-public.mjs`. GitHub Pages serves `main/docs`. Third-party notices are included in the download.
+
+## Hosted Gemini analysis
+
+Deploy the repository root on Vercel using the included vercel.json. The static output is docs and the only API handler is api/analyze.mjs. Set GEMINI_API_KEY as a sensitive Production variable and redeploy. GEMINI_MODEL defaults to gemini-3.5-flash. Set GEMINI_PAID=true only for a paid Google project with appropriate data terms. Never put a secret into the docs directory or a VITE_ variable.
+
+The default limits are 3 reports per IP per 15 minutes, 40 per 24 hours and two concurrent requests per warm instance. Serverless instances restart and scale independently. For shared limits set UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN together. Without shared storage use provider quotas to control aggregate usage. GET /api/analyze reports configuration status without calling Gemini. Test a synthetic resume before sharing. GitHub Pages serves static files only.
+
+Rebuild the function after changing prompts, schemas or server logic with npm ci --prefix server, npm ci --prefix extension and node scripts/build-api.mjs. Run node scripts/test-hosted.mjs to exercise the API with a simulated provider response. The website and original extension share the analysis function and score normalization.
 
 ## Self-hosted Gemini edition
 

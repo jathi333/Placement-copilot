@@ -7,13 +7,29 @@
 <main><section class="hero"><div><h1>How well does your<br>resume <em>match the role?</em></h1>
 <p>Compare skills, spot gaps and decide what to highlight.</p></div>
 <svg viewBox="0 0 240 145" width="225" aria-hidden="true"><ellipse cx="118" cy="127" rx="102" ry="9" fill="#e8e5fb"/><g transform="rotate(-13 80 78)"><rect x="41" y="18" width="88" height="106" rx="10" fill="#bdb3ff" stroke="#6354b6" stroke-width="2"/><rect x="53" y="32" width="25" height="23" rx="5" fill="#725be3"/><path stroke="#7868ca" stroke-width="5" d="M53 68h60M53 80h60M53 92h42"/></g><g transform="rotate(9 140 74)"><rect x="87" y="10" width="90" height="112" rx="10" fill="white" stroke="#5945ab" stroke-width="2"/><path d="M101 30h44M101 45h61M101 58h42M101 72h61M101 86h53M101 100h33" stroke="#ccc4ff" stroke-width="6" stroke-linecap="round"/></g><circle cx="166" cy="88" r="32" fill="#b5f3de" stroke="#174c47" stroke-width="5"/><path d="m151 88 10 10 19-21" fill="none" stroke="#16655c" stroke-width="6"/><path d="m189 111 23 23" stroke="#174c47" stroke-width="11" stroke-linecap="round"/><path d="m201 15 4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#795cf6"/></svg></section>
-<div class="toolbar"><span>✓ &nbsp;Processed on your device</span><button id="sample">Try an example</button><button id="clear">Clear all</button></div>
+<div class="toolbar"><span>Local check stays on this device</span><button id="sample">Try an example</button><button id="clear">Clear all</button></div>
 <div class="grid">
 <section class="card"><h2><b>1</b><label for="resume">Your resume</label></h2>
 <input type="file" id="file" hidden accept=".pdf,.docx,.txt"><button id="upload">↑ &nbsp; Choose a file <small>PDF, DOCX or TXT · up to 10 MB</small></button>
 <textarea id="resume" maxlength="80000" placeholder="Or paste your resume here…" spellcheck="false" autocomplete="off"></textarea><small id="rc"></small></section>
 <section class="card"><h2><b>2</b><label for="job">Job description</label></h2><button hidden id="extract">Read active job tab</button><textarea id="job" maxlength="80000" placeholder="Paste the job description, including requirements and responsibilities…" spellcheck="false" autocomplete="off"></textarea><small id="jc"></small></section></div>
-<p id="notice" role="alert"></p><button id="run">Check my match &nbsp; →</button>
+<p id="notice" role="alert"></p><section id="cloud" class="card" hidden>
+<h2>Gemini match report</h2>
+<p id="cloudText">Get a weighted score, section edits, project recommendations, bullet rewrites and a LaTeX resume. Review your text before sending it.</p>
+<a id="hosted" hidden>Open Gemini analysis</a>
+<button id="prepare">Review for AI analysis</button>
+<form id="reviewForm" hidden>
+<p>Remove all names, identifiers, contact details, private links and confidential information from both fields. Automatic masking can miss details. Use placeholders and restore them locally after downloading.</p>
+<div class="grid"><label>Resume for Gemini<textarea id="reviewResume" required minlength="50" spellcheck="false"></textarea></label>
+<label>Job description for Gemini<textarea id="reviewJob" required minlength="40" spellcheck="false"></textarea></label></div>
+<details><summary>Optional academic profile</summary><div class="fields">
+<label>Degree<input name="degree" maxlength="120"></label><label>Branch<input name="branch" maxlength="150"></label><label>Graduation year<input type="number" name="graduationYear" min="2015" max="2035"></label><label>CGPA out of 10<input type="number" name="cgpa" min="0" max="10" step=".01"></label><label>Active backlogs<input type="number" name="activeBacklogs" min="0" max="50"></label><label>Class 10 %<input type="number" name="tenthPercent" min="0" max="100" step=".01"></label><label>Class 12 %<input type="number" name="twelfthPercent" min="0" max="100" step=".01"></label></div></details>
+<p>Only the reviewed text and optional profile go to the analysis server and Google Gemini. Google may retain and review inputs to improve its services. <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Google’s terms</a></p>
+<label><input id="consent" type="checkbox" required> I am 18 or older, removed personal and confidential information and agree to send this content to Gemini.</label>
+<div><button id="submitAI" type="submit">Generate weighted report</button> <button type="button" id="cancelAI">Cancel</button></div></form>
+<p id="status" role="status"></p></section>
+<section class="card" hidden tabindex="-1" id="analysis"></section>
+<button id="run">Check keywords locally</button>
 <section class="card" id="results" tabindex="-1" hidden><h2 id="score"></h2><p id="summary"></p><h3>Found in both</h3><div id="found"></div><h3>Missing from resume text</h3><div id="review"></div><p id="tip"></p>
 <button id="ai" hidden>Get on-device AI suggestions</button><p id="ideas" role="status"></p><button id="save">Download report ↓</button></section>
 <footer><button id="privacy">Privacy &amp; scoring</button><a href="https://github.com/jathi333/Placement-copilot" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>

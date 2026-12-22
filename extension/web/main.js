@@ -1,3 +1,4 @@
+import {initReview,resetReview} from './analysis.js'
 import {checkTerms} from '../src/lib/quick'
 import {extractJobFromActiveTab} from '../src/lib/api'
 const $=id=>document.getElementById(id)
@@ -5,12 +6,14 @@ const ext=location.protocol==='chrome-extension:'
 const resume=$('resume'),job=$('job')
 let revision=0,reading=false,report=''
 function update(){
+ resetReview()
  revision++
  $('notice').textContent=''
  $('results').hidden=true
  report=''
  for(const [field,id] of [[resume,'rc'],[job,'jc']]) $(id).textContent=(field.value.match(/\S+/g)||[]).length+' words'
 }
+initReview()
 resume.oninput=job.oninput=update
 update()
 $('clear').onclick=()=>{resume.value=job.value=$('file').value='';update();for(const id of ['ideas','score','found','review','tip','summary']) $(id).replaceChildren();resume.focus()}
@@ -52,8 +55,8 @@ $('run').onclick=async()=>{
  const r=resume.value.trim(),j=job.value.trim()
  if(!r||!j){$('notice').textContent='Add both your resume and the job description first.';(!r?resume:job).focus();return}
  const {found,review}=checkTerms(r,j),total=found.length+review.length
- $('score').textContent=total?Math.round(found.length*100/total)+'% skill coverage':'No tracked terms found'
- $('summary').textContent=total?found.length+' of '+total+' tracked job terms appear in your resume. This measures wording, not hiring probability.':'Try a more detailed job description. This checker uses a limited list of skills.'
+ $('score').textContent=total?Math.round(found.length*100/total)+'% keyword coverage (local only)':'No tracked terms found'
+ $('summary').textContent=total?found.length+' of '+total+' tracked job terms appear in your resume. This is a keyword count, separate from the weighted Gemini score.':'Try a more detailed job description. This checker uses a limited list of skills.'
  tags('found',found);tags('review',review)
  $('tip').textContent=review.length?'If you have used '+review[0]+', describe a specific task, how you used it and the outcome. Leave out skills you haven’t used.':found.length?'Back up '+found[0]+' with an example of what you built or improved. Check the job’s experience and education requirements separately.':'Compare the role’s responsibilities with your projects manually.'
  report=['Placement Copilot',$('score').textContent,$('summary').textContent,'In both: '+found.join(', '),'Review: '+review.join(', '),$('tip').textContent].join('\n')
@@ -80,7 +83,7 @@ $('zip').href='./Placement-Copilot.zip'
 function modal(install){
  $('zip').hidden=!install
  $('title').textContent=install?'Chrome extension setup':'Privacy & scoring'
- $('body').textContent=install?'1. Download and unzip the file on your computer. Keep the folder.\n2. Open chrome://extensions in Chrome and enable Developer mode.\n3. Click Load unpacked and select the folder containing manifest.json.\n4. Click Placement Copilot on a job page to open the side panel.\n\nThis is a manual install. You can also use this website without installing anything.':'This edition reads your files and compares text on your device. It does not upload or save your resume or job description. Downloaded reports stay on your device. Clear all removes the text from this page.\n\nThe extension only reads a job tab when you request it. Optional AI suggestions use an available browser model.\n\nCoverage counts matching terms from a fixed list, including common aliases. All terms have equal weight. Context, proficiency and eligibility require manual review.'
+ $('body').textContent=install?'1. Download and unzip the file on your computer. Keep the folder.\n2. Open chrome://extensions in Chrome and enable Developer mode.\n3. Click Load unpacked and select the folder containing manifest.json.\n4. Click Placement Copilot on a job page to open the side panel.\n\nThis is a manual install. You can also use this website without installing anything.':'Local checks run on your device. Only the optional hosted Gemini report sends the reviewed text and academic profile to the server and Google after consent. Downloaded reports stay on your device. Clear all removes the text from this page.\n\nThe extension only reads a job tab when you request it. Optional AI suggestions use an available browser model.\n\nCoverage counts matching terms from a fixed list, including common aliases. All terms have equal weight. Context, proficiency and eligibility require manual review.'
  $('info').showModal()
 }
 $('install').onclick=()=>modal(true);$('privacy').onclick=()=>modal(false);$('close').onclick=()=>$('info').close()
