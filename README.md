@@ -1,6 +1,6 @@
 # Placement Copilot
 
-[Open the resume checker](https://jathi333.github.io/Placement-copilot/) · [Download the local Chrome extension](https://jathi333.github.io/Placement-copilot/Placement-Copilot.zip)
+[Hosted Gemini app](https://placementcopilot-two.vercel.app/) · [Local keyword checker](https://jathi333.github.io/Placement-copilot/) · [Download the local Chrome extension](https://jathi333.github.io/Placement-copilot/Placement-Copilot.zip)
 
 Compare a PDF, DOCX or plain-text resume with a job description. Try the example, review matching and missing terms, then download a report. No login, API key or server setup is needed.
 
